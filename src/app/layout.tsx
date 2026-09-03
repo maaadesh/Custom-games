@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { site } from "@/content/site";
+import { fontVariables } from "@/lib/fonts";
 import Nav from "@/components/chrome/Nav";
 import Footer from "@/components/chrome/Footer";
 import Preloader from "@/components/chrome/Preloader";
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     locale: site.locale,
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: `${site.brand} — a cinematic Minecraft SMP set in the ${site.universe}`,
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.brand} — Cinematic Minecraft SMP`,
     description: site.description,
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,
@@ -79,25 +80,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth">
-      <head>
-        {/* Fonts are self-hosted; preload the two that paint above the fold. */}
-        <link
-          rel="preload"
-          href="/fonts/cinzel.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/inter.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="antialiased">
+    <html lang="en" data-scroll-behavior="smooth" className={`scroll-smooth ${fontVariables}`}>
+      <body className={`${fontVariables} antialiased`}>
         <JsonLd />
         <Preloader />
         <ScrollProgress />
