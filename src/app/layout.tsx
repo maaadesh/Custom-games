@@ -9,6 +9,7 @@ import Preloader from "@/components/chrome/Preloader";
 import ScrollProgress from "@/components/fx/ScrollProgress";
 import CursorGlow from "@/components/fx/CursorGlow";
 import JsonLd from "@/components/chrome/JsonLd";
+import PageTransition from "@/components/chrome/PageTransition";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,20 +43,11 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     locale: site.locale,
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${site.brand} — a cinematic Minecraft SMP set in the ${site.universe}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.brand} — Cinematic Minecraft SMP`,
     description: site.description,
-    images: ["/og.jpg"],
   },
   robots: {
     index: true,
@@ -87,7 +79,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ScrollProgress />
         <CursorGlow />
         <Nav />
-        <main id="main">{children}</main>
+        <main id="main">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
       </body>
     </html>
