@@ -52,10 +52,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: T }}
-          className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mb-7"
+          className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mb-7"
         >
           <span className="label flex items-center gap-3 text-gold/80">
-            <span aria-hidden className="h-px w-10 bg-gold/50" />
+            {/* the rule reads as a lead-in on one line; once the kicker wraps
+                it just knocks the two lines out of alignment, so it goes */}
+            <span aria-hidden className="hidden h-px w-10 bg-gold/50 sm:block" />
             Season I · Chronos Realm
           </span>
           <span className="label text-parchment/45">Minecraft Java {site.server.version}</span>

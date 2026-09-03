@@ -70,7 +70,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MIKERO SMP on Discord"
-                className="clip-corner-sm border border-stone p-2.5 text-fog transition-colors hover:border-[#5865F2]/60 hover:text-[#8b94ff] focus-ring"
+                className="clip-corner-sm border border-stone p-2.5 text-fog transition-colors pointer-coarse:p-3.5 hover:border-[#5865F2]/60 hover:text-[#8b94ff] focus-ring"
               >
                 <Discord className="h-4 w-4" />
               </a>
@@ -79,7 +79,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MIKERO on YouTube"
-                className="clip-corner-sm border border-stone p-2.5 text-fog transition-colors hover:border-red-500/50 hover:text-red-400 focus-ring"
+                className="clip-corner-sm border border-stone p-2.5 text-fog transition-colors pointer-coarse:p-3.5 hover:border-red-500/50 hover:text-red-400 focus-ring"
               >
                 <YouTube className="h-4 w-4" />
               </a>
@@ -89,7 +89,9 @@ export default function Footer() {
           {site.footerNav.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h3 className="label text-gold/70">{col.title}</h3>
-              <ul className="mt-5 space-y-3">
+              {/* On touch the links carry their own 44px hit area, so the
+                  list gap collapses to keep the visual rhythm unchanged. */}
+              <ul className="mt-5 space-y-3 pointer-coarse:mt-2 pointer-coarse:space-y-0">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     {"external" in l && l.external ? (
@@ -97,7 +99,7 @@ export default function Footer() {
                         href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 text-sm text-fog transition-colors hover:text-parchment focus-ring"
+                        className="group inline-flex items-center gap-1.5 text-sm text-fog transition-colors hover:text-parchment pointer-coarse:min-h-11 focus-ring"
                       >
                         {l.label}
                         <External className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
@@ -105,7 +107,7 @@ export default function Footer() {
                     ) : (
                       <Link
                         href={l.href}
-                        className="text-sm text-fog transition-colors hover:text-parchment focus-ring"
+                        className="inline-flex items-center text-sm text-fog transition-colors hover:text-parchment pointer-coarse:min-h-11 focus-ring"
                       >
                         {l.label}
                       </Link>

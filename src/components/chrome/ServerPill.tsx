@@ -88,7 +88,7 @@ export default function ServerPill({
       title={`Copy server address — ${site.server.address}`}
       aria-label={`Server ${text}. Copy address ${site.server.address}`}
       className={cn(
-        "clip-corner-sm group inline-flex items-center gap-2.5 border border-stone bg-white/[0.03] px-3 py-2 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-fog transition-colors hover:border-gold/50 hover:text-parchment focus-ring",
+        "clip-corner-sm group inline-flex items-center gap-2.5 border border-stone bg-white/[0.03] px-3 py-2 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-fog transition-colors hover:border-gold/50 hover:text-parchment pointer-coarse:min-h-11 focus-ring",
         className,
       )}
     >

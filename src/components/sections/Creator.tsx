@@ -85,7 +85,7 @@ export default function Creator() {
               href={site.youtube.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fog transition-colors hover:text-parchment focus-ring"
+              className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fog transition-colors hover:text-parchment pointer-coarse:min-h-11 focus-ring"
             >
               Channel
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
