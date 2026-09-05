@@ -99,6 +99,10 @@ export default function Nav() {
                   href={item.href}
                   className={cn(
                     "group relative py-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.2em] transition-colors focus-ring",
+                    // A touch device wide enough for the desktop bar (iPad in
+                    // landscape) still needs a 44px target. Grow the hit area
+                    // with a pseudo-element so the underline stays put.
+                    "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-top-[7px] pointer-coarse:after:-bottom-[7px] pointer-coarse:after:content-['']",
                     isActive(item.href) ? "text-gold" : "text-fog hover:text-parchment",
                   )}
                 >
