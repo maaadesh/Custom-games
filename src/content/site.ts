@@ -47,13 +47,24 @@ export const site = {
    * Community links.
    *
    * ⚠️ discord.invite is the single most important conversion link on the site.
-   * The previous site shipped an invite that Discord reports as EXPIRED.
-   * Set DISCORD_INVITE_URL / NEXT_PUBLIC_DISCORD_INVITE to a permanent
-   * (never-expiring, unlimited-use) invite from Server Settings → Invites.
+   *
+   * It points at guild 1549204372355813549 ("Mikero SMP"). That ID is the
+   * check that matters: a similarly named server, 1508788267561255052, is not
+   * ours, and an invite code alone does not tell you which one you have.
+   * Resolve any new code before shipping it:
+   *
+   *   curl "https://discord.com/api/v10/invites/<code>?with_counts=true"
+   *
+   * ⚠️ The code below EXPIRES 2026-10-14. The invite it replaced had already
+   * expired, which is what took the whole funnel down. Set
+   * NEXT_PUBLIC_DISCORD_INVITE to a permanent (never-expiring, unlimited-use)
+   * invite from Server Settings → Invites, so this stops being a deadline.
    */
   discord: {
     invite:
-      process.env.NEXT_PUBLIC_DISCORD_INVITE ?? "https://discord.gg/tqsVC2Krd",
+      process.env.NEXT_PUBLIC_DISCORD_INVITE ?? "https://discord.gg/wASrfEz2z",
+    /** The only guild this site may ever point at. */
+    guildId: "1549204372355813549",
     /** Channels referenced in copy. Keep in sync with the actual server. */
     channels: {
       referrals: "#referrals",
