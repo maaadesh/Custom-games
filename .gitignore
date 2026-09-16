@@ -20,3 +20,14 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
+# --- project ---
+/.next/
+/out/
+/build
+/node_modules
+.env
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+/.vercel
