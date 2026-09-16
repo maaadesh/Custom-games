@@ -23,9 +23,13 @@ export const metadata: Metadata = {
   creator: "MIKERO",
   publisher: site.brand,
   category: "games",
+  // Brand terms first, then the generic ones people actually search. Kept
+  // short on purpose — a long list reads as stuffing and is ignored anyway.
   keywords: [
     "MIKERO SMP",
     "MIKERO Minecraft",
+    "MIKERO server",
+    "MIKERO SMP server",
     "Minecraft SMP",
     "scripted Minecraft SMP",
     "Minecraft kingdom server",
