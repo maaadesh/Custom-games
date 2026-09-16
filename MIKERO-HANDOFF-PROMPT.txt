@@ -1,0 +1,340 @@
+===============================================================================
+MIKERO SMP — PROJECT HANDOFF
+Paste this whole file as the first message in a new Claude project.
+Written 2026-09-16. Everything below is measured or verified unless marked.
+===============================================================================
+
+You are picking up an in-progress project. Read this whole brief before acting.
+It carries hard safety rules, verified facts, and the exact state of the work.
+
+
+-------------------------------------------------------------------------------
+0. THE RULES THAT MUST NOT BE BROKEN
+-------------------------------------------------------------------------------
+
+1. TWO DISCORD SERVERS HAVE NEARLY IDENTICAL NAMES.
+
+     AUTHORISED : 1549204372355813549   shown as  Mikero SMP
+     FORBIDDEN  : 1508788267561255052   shown as  Mikero SMP mc
+
+   Both names transliterate to roughly "Mikero SMP". A NAME CHECK CANNOT TELL
+   THEM APART. Only the numeric ID can, and IDs are immutable while names can
+   be changed at any time.
+
+   Never modify 1508788267561255052. Verify the ID before every write.
+
+   Verify any Discord invite code before using it anywhere:
+     curl "https://discord.com/api/v10/invites/<code>?with_counts=true"
+   Confirm guild.id is 1549204372355813549.
+
+   This is not hypothetical. An invite previously supplied as "verified" for
+   the website resolved to the FORBIDDEN guild. Publishing it would have sent
+   the entire funnel to the wrong community.
+
+2. NEVER FABRICATE. No invented member counts, player counts, uptime, reviews,
+   partnerships, sponsors, awards, server status, or event schedules. If a
+   value is not measured, say it is unknown. A blank is always better than a
+   guess.
+
+3. NEVER AUTOMATE A USER ACCOUNT. No self-bots, no user tokens, no browser
+   cookie automation, no driving a logged-in Discord session. That violates
+   Discord's Terms of Service and risks losing the account the community
+   depends on. Server automation uses a BOT account and a bot token only.
+
+4. NEVER USE FAKE MEMBERS. No bot accounts posing as members, no purchased
+   members, no fake votes or reviews, no mass unsolicited DMs. Beyond being
+   dishonest, it is self-defeating: Discord Discovery grades weekly
+   communicators, weekly visitors and retention — ratios, not headcount.
+   Padding with bots lowers every one of those and is grounds for removal.
+
+5. NEVER COMMIT SECRETS. Bot tokens, webhook URLs and API keys live in .env
+   files only. .env is gitignored. Never write a token into source, docs,
+   commits, logs or chat.
+
+
+-------------------------------------------------------------------------------
+1. WHAT THIS PROJECT IS
+-------------------------------------------------------------------------------
+
+MIKERO SMP is a Minecraft survival server and Discord community, set in a
+fictional universe called Chronos Realm. The brand is MIKERO SMP; Chronos
+Realm is the lore/universe concept and must not replace the brand name.
+
+The YouTube channel is https://www.youtube.com/@MIKERO12 (handle @MIKERO12,
+channel ID UCSzmUkpcRHMkIz8Yep9Pmrg).
+
+The goal is 1,000 real members, grown legitimately.
+
+Two deliverables exist:
+  - a Next.js marketing website
+  - a Discord bot for server management
+
+
+-------------------------------------------------------------------------------
+2. VERIFIED FACTS (measured, safe to rely on)
+-------------------------------------------------------------------------------
+
+DISCORD SERVER (measured 2026-09-16 via Discord's public invite API)
+  Guild ID          1549204372355813549
+  Members           19    (3 online at sample)
+  Created           2026-09-14 23:45:05 UTC   (derived from the snowflake)
+  Age               1 day
+  Public widget     disabled, so the name cannot be read without auth
+
+  The server is ONE DAY OLD with 19 members. Plans must be sized accordingly.
+
+DISCORD APPLICATION (for the bot)
+  Application ID    1540650807068721162
+  Created           2026-08-22
+  This is the DISCORD_CLIENT_ID value. It is not a secret.
+
+PUBLIC INVITE
+  https://discord.gg/wASrfEz2z
+  Verified to resolve to guild 1549204372355813549.
+
+  *** EXPIRES 2026-10-14 *** It is a TEMPORARY invite.
+  The invite it replaced had already expired, which is what took the whole
+  website funnel down. Replacing this with a PERMANENT invite (Server
+  Settings -> Invites -> never expire, unlimited uses) is the single most
+  time-critical task in this project. On that date every call to action,
+  listing and printed link breaks at once.
+
+RETIRED INVITE CODES — never use either:
+  tqsVC2Krd    dead, returns "Unknown Invite" (code 10006)
+  qhxVY2DY2K   resolves to the FORBIDDEN guild 1508788267561255052
+
+DISCORD DISCOVERY: NOT ELIGIBLE
+  Requirement            Needed    Actual
+  Members                1,000     19        FAIL
+  Server age             8 weeks   0.1 weeks FAIL
+  Weekly communicators   20        unmeasured
+  Weekly visitors        40        unmeasured
+  Retention              10%       unmeasured
+
+  Earliest possible eligibility on age alone is 2026-11-09. That date cannot
+  be brought forward. Do not claim eligibility or attempt to force it.
+
+MINECRAFT SERVER
+  No verified IP, version or mod list. Nothing may be published about it until
+  confirmed. Do not invent an address.
+
+YOUTUBE
+  The channel had no published videos at last check. The site handles this
+  honestly rather than faking a video grid.
+
+
+-------------------------------------------------------------------------------
+3. WHERE THE CODE IS
+-------------------------------------------------------------------------------
+
+  GitHub repo     https://github.com/maaadesh/Custom-games
+  Branch          claude/mikero-smp-website-redesign-wjph67
+  Pull request    https://github.com/maaadesh/Custom-games/pull/1  (open draft)
+
+  10 commits. The repo is public, so it can be downloaded without git:
+
+  https://github.com/maaadesh/Custom-games/archive/refs/heads/claude/mikero-smp-website-redesign-wjph67.zip
+
+  That extracts to a folder named:
+  Custom-games-claude-mikero-smp-website-redesign-wjph67
+
+LAYOUT
+  src/              the Next.js website
+  bot/              the Discord bot
+  MIKERO_DISCORD_AUDIT.md            Discord audit and findings
+  MIKERO_DISCORD_GROWTH_FINAL.md     earlier execution report
+  MIKERO_GROWTH_DASHBOARD.md         metrics, blanks where unmeasured
+  MIKERO_GROWTH_EXECUTION_REPORT.md  full status board
+
+
+-------------------------------------------------------------------------------
+4. THE WEBSITE — state: BUILT, NOT DEPLOYED
+-------------------------------------------------------------------------------
+
+Next.js 16 (App Router), React 19, Tailwind v4, motion. Eight routes:
+  /  /kingdoms  /lore  /events  /apply  /rules  /creators  /advertise
+
+Design: cinematic, dark, gold. One WebGL fragment shader drives an
+Overworld -> Nether -> End morph with a CSS gradient fallback and
+software-renderer detection. Canvas particle systems with per-tier budgets,
+paused when offscreen or when the tab is hidden.
+
+Honest data handling — preserve this behaviour:
+  - /api/server-status queries mcsrvstat and returns unknown:true on failure.
+    The site never asserts the server is up.
+  - /api/youtube parses the channel Atom feed and returns an empty array when
+    there are no videos, which drives an honest "no episodes yet" state.
+  - /api/submit handles all three forms with a honeypot, rate limiting and
+    server-side validation. Webhook URLs stay server-side. When unconfigured
+    it returns 503 pointing at Discord rather than faking success.
+
+Verified: typecheck, eslint --max-warnings=0, and production build all clean.
+All 8 routes return 200. No console or page errors at 390, 768, 1024, 1280 and
+1440px. Zero horizontal overflow at every width. Reduced-motion hides all 26
+decorative elements and skips the intro. Touch targets fixed to 44px.
+Production build contains 244 references to the correct invite and zero to
+either retired code.
+
+NOT DONE: never deployed, so nothing has been verified against a public URL.
+Canonical and OG URLs currently point at https://mikero-smp.vercel.app which
+does not exist — set NEXT_PUBLIC_SITE_URL at deploy time.
+
+RUN IT LOCALLY (Windows PowerShell, from the project root):
+  npm.cmd install
+  npm.cmd run dev
+  then open http://localhost:3000
+
+
+-------------------------------------------------------------------------------
+5. THE DISCORD BOT — state: BUILT AND TESTED, NEVER CONNECTED
+-------------------------------------------------------------------------------
+
+Located in bot/. Node 20.9+ required. Uses discord.js 14. Bot token only.
+
+THE GUILD GUARD (bot/src/guard.js) is the most important file in the project.
+Because the server name cannot distinguish the two guilds and the ID can:
+  - assertGuild() THROWS rather than returning a boolean a caller could
+    forget to check.
+  - The forbidden ID raises its own distinct error.
+  - On startup the bot LEAVES any guild that is not the authorised one.
+  - Slash commands register guild-scoped, so they cannot appear elsewhere.
+
+14 tests in bot/test/guard.test.js cover the cases that would actually bite:
+a forbidden guild renamed to look correct, near-miss IDs (transposed digit,
+truncation, zero-width space), and snowflakes passed as JavaScript numbers
+(they exceed MAX_SAFE_INTEGER and would otherwise be silently mangled).
+
+If you change guard.js, the tests must still pass. Do not weaken them.
+
+Permissions are granular — bitfield 268520464, Administrator deliberately
+excluded: VIEW_CHANNEL, SEND_MESSAGES, EMBED_LINKS, READ_MESSAGE_HISTORY,
+MANAGE_ROLES, MANAGE_CHANNELS.
+
+Commands: /mikero status | server | faq | growth | verify | channels |
+announce. Staff gating is by Discord permission flag (ManageGuild), not role
+name, because names drift and flags do not.
+
+The bot refuses to invent data: /mikero status reports Minecraft status only
+if the website API answers; /mikero server points at the website rather than
+hardcoding an unverified IP; announcements send with
+allowedMentions:{parse:[]} so member text cannot become an @everyone ping.
+
+SETUP (Windows PowerShell):
+  cd bot
+  npm.cmd install
+  Copy-Item .env.example .env
+  notepad .env
+
+  In the NOTEPAD WINDOW (not PowerShell), set these two lines:
+    DISCORD_BOT_TOKEN=<from Developer Portal -> Bot -> Reset Token -> Copy>
+    DISCORD_CLIENT_ID=1540650807068721162
+  Save with Ctrl+S, close Notepad.
+
+  Also in the Developer Portal, Bot page: enable SERVER MEMBERS INTENT under
+  Privileged Gateway Intents, then Save Changes. Without it the bot fails to
+  connect with an unhelpful error.
+
+  npm.cmd test            expect 14 pass, 0 fail
+  $env:DRY_RUN=1
+  npm.cmd start           logs every write instead of performing it
+
+  When satisfied:
+  $env:DRY_RUN=""
+  npm.cmd start
+
+ADD THE BOT TO THE SERVER — permissions are pre-scoped in this URL:
+  https://discord.com/api/oauth2/authorize?client_id=1540650807068721162&scope=bot+applications.commands&permissions=268520464&guild_id=1549204372355813549
+
+
+-------------------------------------------------------------------------------
+6. WINDOWS GOTCHAS ALREADY HIT — save yourself the time
+-------------------------------------------------------------------------------
+
+  * npm is blocked by PowerShell's execution policy:
+      "npm.ps1 cannot be loaded because running scripts is disabled"
+    Use npm.cmd instead of npm. It is a batch file and is not affected.
+    Permanent fix if preferred:
+      Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+  * Environment variables are NOT set the bash way. DRY_RUN=1 npm start fails.
+    In PowerShell it is two statements:
+      $env:DRY_RUN=1
+      npm.cmd start
+
+  * .env contents are FILE CONTENT, not PowerShell commands. Type them into
+    the Notepad window. Pasting them into PowerShell produces
+    "The term 'DISCORD_BOT_TOKEN=' is not recognized".
+
+  * git may not be installed. It is optional — the ZIP link in section 3 works
+    without it. Install from https://git-scm.com/download/win if wanted.
+
+  * Node is installed and confirmed working: v24.21.0.
+
+
+-------------------------------------------------------------------------------
+7. WHAT IS BLOCKED, AND ON WHAT
+-------------------------------------------------------------------------------
+
+Ordered by what it costs if it slips.
+
+  1. PERMANENT DISCORD INVITE — the live one expires 2026-10-14. Everything
+     else waits patiently; this one breaks on a date. Create it in Server
+     Settings -> Invites, then set NEXT_PUBLIC_DISCORD_INVITE for the website
+     and PUBLIC_DISCORD_INVITE for the bot. Verify it resolves to
+     1549204372355813549 before publishing it anywhere.
+
+  2. DISCORD BOT TOKEN — nothing live can happen without it. It must be
+     entered locally by the owner; it cannot be read from a cloud session.
+
+  3. WEBSITE DEPLOYMENT — connect the GitHub repo to Vercel. Then verify the
+     live URL before claiming success: all 8 routes, redirects, forms, the
+     Discord and YouTube links, the OG image, mobile, and Core Web Vitals.
+
+  4. VERIFIED MINECRAFT DETAILS — IP, version, mod list. These gate every
+     Minecraft directory listing and the "how do I play" answer. Nothing may
+     be published until confirmed.
+
+  5. PUBLISH A VIDEO — the YouTube channel is the only audience that already
+     exists, and it currently points nowhere.
+
+  6. "ANIME ERA" DETAIL — mentioned as a future feature but there is no
+     content about it anywhere. Deliberately kept off the site rather than
+     advertising something that does not exist.
+
+
+-------------------------------------------------------------------------------
+8. WHAT WAS NEVER DONE (do not claim otherwise)
+-------------------------------------------------------------------------------
+
+  - The website has NEVER been deployed or tested at a public URL.
+  - The bot has NEVER connected to Discord. No live server was read or
+    modified. No channels, roles or permissions were created or changed.
+  - Nothing was submitted to Top.gg or any directory. Top.gg also returns 403
+    from cloud environments and needs an authenticated human step.
+  - Guild 1508788267561255052 was never written to. Only one public,
+    unauthenticated invite lookup was ever performed against it.
+
+
+-------------------------------------------------------------------------------
+9. SENSIBLE NEXT STEPS
+-------------------------------------------------------------------------------
+
+  1. Replace the expiring invite. Costs five minutes, prevents an outage.
+  2. Get the bot running with DRY_RUN=1, read the real server state, then
+     produce a BEFORE -> CHANGE PLAN before creating or renaming anything.
+     Prefer KEEP / IMPROVE / MOVE / RENAME / ARCHIVE over DELETE. Never delete
+     channel history for aesthetics.
+  3. Deploy the website and verify it properly at the live URL.
+  4. Then, and only then, work on growth. A one-day-old server with 19 members
+     and no published video does not yet have a distribution problem — it has
+     a "there is nothing to arrive at yet" problem. The two things that move
+     it are publishing a video and getting the Minecraft server verifiably
+     online. Neither can be automated. They are the actual product.
+
+  There is no CI in this repository. All verification so far was run by hand.
+  Adding a GitHub Actions workflow that runs typecheck, lint, build and the
+  bot's guard tests on every push would stop the guard silently rotting.
+
+===============================================================================
+END OF HANDOFF
+===============================================================================
